@@ -6836,5 +6836,229 @@
         "href": "/frameworks/soc2/"
       }
     ]
+  },
+  {
+    "slug": "secure-sdlc-quick-wins",
+    "title": "DevSecOps Quick Wins Engineers Will Actually Accept",
+    "description": "Secret scanning with push protection, SHA-pinned CI actions, patch auto-merge, diff-only SAST, then SBOMs. The DevSecOps order engineers won't fight.",
+    "category": "Explainer",
+    "author": "Parker Brissette",
+    "date": "2026-11-30",
+    "readingMinutes": 5,
+    "tags": [
+      "devsecops",
+      "secure-sdlc",
+      "secret-scanning",
+      "sast",
+      "supply-chain"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "DevSecOps doesn't fail on tooling. It fails in week one, when a scanner blocks a merge over a finding older than the engineer who opened the pull request."
+      },
+      {
+        "type": "p",
+        "text": "What I keep seeing is the same rollout."
+      },
+      {
+        "type": "p",
+        "text": "Security buys a [SAST](/?q=SAST) tool and turns on blocking mode across every repo. The first scan comes back with hundreds of findings."
+      },
+      {
+        "type": "p",
+        "text": "A month later someone with admin rights has flipped it to advisory, and nobody reads advisory."
+      },
+      {
+        "type": "p",
+        "text": "So here's what engineers stop arguing with, in the order I'd ship it. The items aren't equal, so they don't get equal space."
+      },
+      {
+        "type": "h2",
+        "text": "1. Secret scanning, with push protection on"
+      },
+      {
+        "type": "p",
+        "text": "This is my hill."
+      },
+      {
+        "type": "p",
+        "text": "If you do one thing this quarter, do this one."
+      },
+      {
+        "type": "p",
+        "text": "GitGuardian counted 12.8 million secrets pushed to public GitHub repos in 2023. Private repos aren't cleaner. They're just less watched."
+      },
+      {
+        "type": "p",
+        "text": "A leaked AWS key is the one finding nobody debates. There's no false-positive argument and no severity haggling. It's a working credential and it has to be rotated."
+      },
+      {
+        "type": "p",
+        "text": "Push protection is the part that matters, because it stops the commit before it reaches the remote."
+      },
+      {
+        "type": "p",
+        "text": "GitHub turned it on by default for public repositories in February 2024. Turn on validity checks while you're there, so the alert says whether the key still works."
+      },
+      {
+        "type": "p",
+        "text": "Since April 2025 it sells Secret Protection on its own at $19 per active committer a month, so you don't need the whole Advanced Security bundle. On GitLab or Bitbucket, Gitleaks as a pre-commit hook does the same job for free."
+      },
+      {
+        "type": "p",
+        "text": "Once a key hits the remote, the fix is rotation. And rotation means paging someone."
+      },
+      {
+        "type": "h2",
+        "text": "2. Pin CI actions to a commit SHA"
+      },
+      {
+        "type": "p",
+        "text": "In March 2025, tj-actions/changed-files was compromised and started dumping CI secrets into build logs. That's CVE-2025-30066, and more than 23,000 repositories used the action."
+      },
+      {
+        "type": "p",
+        "text": "(The attacker didn't ship a new release. They repointed the existing version tags at a malicious commit, so anyone on @v35 ran new code without changing a line of their own workflow.)"
+      },
+      {
+        "type": "p",
+        "text": "A tag is a pointer someone else controls."
+      },
+      {
+        "type": "p",
+        "text": "A full commit SHA isn't."
+      },
+      {
+        "type": "p",
+        "text": "Engineers accept this one because Dependabot and Renovate both update SHA-pinned actions and keep the version number as a comment. The cost is an occasional bump PR."
+      },
+      {
+        "type": "p",
+        "text": "OpenSSF Scorecard checks for this under Pinned-Dependencies, if the team wants a number to watch go up."
+      },
+      {
+        "type": "p",
+        "text": "While you're in the workflow file, set the top-level permissions block to contents: read."
+      },
+      {
+        "type": "p",
+        "text": "GitHub made the GITHUB_TOKEN read-only by default for new organizations and repos in February 2023. Older repos often still hand every job write access to the whole repository."
+      },
+      {
+        "type": "h2",
+        "text": "3. Auto-merge patch-level dependency bumps"
+      },
+      {
+        "type": "p",
+        "text": "Dependabot alerts on their own are a guilt queue."
+      },
+      {
+        "type": "p",
+        "text": "The win is auto-merging patch bumps when the tests pass. It removes work from engineers instead of adding it, and that's rare for a security control."
+      },
+      {
+        "type": "p",
+        "text": "Minor and major bumps still get a human. I'd keep it that way."
+      },
+      {
+        "type": "p",
+        "text": "When Log4Shell (CVE-2021-44228) dropped in December 2021, the painful part for most teams wasn't the patch. It was the years of skipped versions sitting between them and the patch."
+      },
+      {
+        "type": "h2",
+        "text": "4. SAST on new code only"
+      },
+      {
+        "type": "p",
+        "text": "I don't care which scanner you pick. Semgrep, CodeQL, SonarQube, whatever your platform team already has a license for."
+      },
+      {
+        "type": "p",
+        "text": "I care a lot about how it gets switched on."
+      },
+      {
+        "type": "p",
+        "text": "Gate on findings introduced in the pull request, never on the backlog. Most of these tools have a baseline or diff-aware mode for exactly this. Semgrep calls its version diff-aware scanning."
+      },
+      {
+        "type": "p",
+        "text": "CodeQL is free on public repos, which is how a lot of teams meet it first."
+      },
+      {
+        "type": "p",
+        "text": "The existing findings go into a ticket queue with an owner and a date. Blocking a developer on a five-year-old SQL injection in a file they never touched is how you lose the room."
+      },
+      {
+        "type": "p",
+        "text": "Tune it before anyone sees it."
+      },
+      {
+        "type": "p",
+        "text": "Run it silent for 2 weeks, turn off the rules that fire constantly and are always wrong, then go live."
+      },
+      {
+        "type": "h2",
+        "text": "5. SBOMs, later"
+      },
+      {
+        "type": "p",
+        "text": "Generate one per build."
+      },
+      {
+        "type": "p",
+        "text": "Syft or the CycloneDX plugins do it with about one line of pipeline config, and nobody on the dev team will notice."
+      },
+      {
+        "type": "p",
+        "text": "I don't know yet whether anyone downstream reads them."
+      },
+      {
+        "type": "p",
+        "text": "Executive Order 14028 pushed [SBOMs](/?q=SBOM) into federal software buying in May 2021, and I've seen far more of them produced than consumed."
+      },
+      {
+        "type": "p",
+        "text": "Where they clearly pay off is internal."
+      },
+      {
+        "type": "p",
+        "text": "When the xz utils backdoor (CVE-2024-3094) surfaced in March 2024, the first question everywhere was whether we ship it. An SBOM answers that in minutes instead of a week of grep."
+      },
+      {
+        "type": "h2",
+        "text": "What to bring to sprint planning"
+      },
+      {
+        "type": "p",
+        "text": "If you're the only security person in a 40-engineer shop and the platform team plans its next sprint on Monday, bring items 1 and 2. Each ships in a day."
+      },
+      {
+        "type": "p",
+        "text": "Neither one blocks anyone who isn't leaking a key."
+      },
+      {
+        "type": "p",
+        "text": "Everything here also maps to NIST SP 800-218, the SSDF, which is what an auditor or a federal customer will ask about. The [Secure SDLC Gap Checker](/tools/ssdlc/) scores your pipeline against that rubric and orders the rest by friction."
+      },
+      {
+        "type": "p",
+        "text": "Security earns a seat in the pipeline by removing work first. Ask for the blocking gates after that."
+      }
+    ],
+    "related": [
+      {
+        "label": "Secure SDLC Gap Checker",
+        "href": "/tools/ssdlc/"
+      },
+      {
+        "label": "SAST in the glossary",
+        "href": "/?q=SAST"
+      },
+      {
+        "label": "SBOM in the glossary",
+        "href": "/?q=SBOM"
+      }
+    ]
   }
 ]
