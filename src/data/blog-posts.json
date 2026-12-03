@@ -7060,5 +7060,214 @@
         "href": "/?q=SBOM"
       }
     ]
+  },
+  {
+    "slug": "cissp-study-approach",
+    "title": "A Sane Way to Study for the CISSP",
+    "description": "A CISSP study plan for working professionals: why \"think like a manager\" is half right, where to spend your hours, and why practice scores mislead.",
+    "category": "Career",
+    "author": "Parker Brissette",
+    "date": "2026-12-03",
+    "readingMinutes": 5,
+    "tags": [
+      "cissp",
+      "certifications",
+      "isc2",
+      "career",
+      "study-plan"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "Everyone says the secret to the [CISSP](/?q=CISSP) is to think like a manager. That's half right, and the missing half is why strong engineers fail it."
+      },
+      {
+        "type": "p",
+        "text": "The exam doesn't ask whether you know security. It asks whether you can pick the answer a risk owner would sign."
+      },
+      {
+        "type": "p",
+        "text": "Those aren't the same skill."
+      },
+      {
+        "type": "p",
+        "text": "Studying for the first one is how I watch people burn three months and still walk out with a fail sheet."
+      },
+      {
+        "type": "h2",
+        "text": "Where \"think like a manager\" stops working"
+      },
+      {
+        "type": "p",
+        "text": "I'll concede the good part first."
+      },
+      {
+        "type": "p",
+        "text": "Managers don't reconfigure firewalls, and plenty of wrong answers on this exam are correct technical fixes made by the wrong person at the wrong time."
+      },
+      {
+        "type": "p",
+        "text": "Where it breaks is the word manager. Plenty of real managers skip straight to buying a tool."
+      },
+      {
+        "type": "p",
+        "text": "The exam punishes that too."
+      },
+      {
+        "type": "p",
+        "text": "What I tell people instead is process order."
+      },
+      {
+        "type": "p",
+        "text": "Senior management sets direction and owns the risk. Then you assess, then you pick controls, then you implement, then you monitor."
+      },
+      {
+        "type": "p",
+        "text": "When all four answers sound reasonable, the one that sits earliest in that chain usually wins."
+      },
+      {
+        "type": "p",
+        "text": "This is my hill. \"Assess before you act\" will answer more questions for you than any flashcard deck of port numbers."
+      },
+      {
+        "type": "h2",
+        "text": "The 16 percent domain is where engineers lose"
+      },
+      {
+        "type": "p",
+        "text": "ISC2's current exam outline took effect April 15, 2024. Security and Risk Management carries 16 percent of the exam, the heaviest of the eight domains. The other seven sit between 10 and 13 percent."
+      },
+      {
+        "type": "p",
+        "text": "What I keep seeing is the opposite study plan. Someone with ten years in networking spends their weeknights on Domain 4 because it feels productive. Then they hit a question about due care versus due diligence and guess."
+      },
+      {
+        "type": "p",
+        "text": "Spend your first two weeks in Domain 1."
+      },
+      {
+        "type": "p",
+        "text": "Learn policy versus standard versus procedure until it bores you. Know who approves each one. Know what a [BIA](/?q=BIA) is for and who reads it."
+      },
+      {
+        "type": "p",
+        "text": "Learn the math too, because it's free points. [ALE](/?q=ALE) is [SLE](/?q=SLE) times ARO, and you'll see it."
+      },
+      {
+        "type": "h2",
+        "text": "Practice scores lie in one direction"
+      },
+      {
+        "type": "p",
+        "text": "The exam is adaptive. You get 100 to 150 questions in three hours, and you need a scaled 700 out of 1000."
+      },
+      {
+        "type": "p",
+        "text": "Most practice banks reward recall."
+      },
+      {
+        "type": "p",
+        "text": "The real exam leans on BEST and FIRST questions where two answers are defensible and one is earlier in the process. So a bank score runs high, and people book the exam off a number that flatters them."
+      },
+      {
+        "type": "p",
+        "text": "Use the bank to find your weak domain. Don't use it to predict your result."
+      },
+      {
+        "type": "p",
+        "text": "(The adaptive format won't let you go back and change an answer. That's a quiet mercy if you talk yourself out of right answers.)"
+      },
+      {
+        "type": "p",
+        "text": "Here's the part I don't know."
+      },
+      {
+        "type": "p",
+        "text": "People treat an exam that stops at question 100 as a pass. It can stop at 100 because it's confident you failed, too. And ISC2 doesn't publish how the algorithm weighs a domain you bombed against one you aced."
+      },
+      {
+        "type": "p",
+        "text": "Nobody outside ISC2 does."
+      },
+      {
+        "type": "h2",
+        "text": "Pick any book. Then stop shopping."
+      },
+      {
+        "type": "p",
+        "text": "The Sybex official study guide, Destination Certification's mind maps, the 11th Hour CISSP, Pete Zerger's video series. I genuinely don't care which one you pick."
+      },
+      {
+        "type": "p",
+        "text": "Pick one primary source and one practice bank, and finish both."
+      },
+      {
+        "type": "p",
+        "text": "The exam is $749 in the US. The most expensive study habit I see is buying a fourth resource in week six because the first three felt incomplete."
+      },
+      {
+        "type": "p",
+        "text": "They all feel incomplete. The domains are a mile wide."
+      },
+      {
+        "type": "p",
+        "text": "If you booked a seat for February 2027 and you're reading this between tickets, you've got roughly ten weeks. That's enough. I'd split it like this:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Weeks 1 and 2: Domain 1, all of it, until the vocabulary is boring.",
+          "Weeks 3 to 7: one domain every few days in your primary source, weakest first, with a short quiz after each.",
+          "Weeks 8 and 9: full-length timed practice. For every wrong answer, write down which step of the process you skipped.",
+          "Week 10: rest."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "If you're job hunting, read this before you book"
+      },
+      {
+        "type": "p",
+        "text": "The full CISSP requires five years of paid work in at least two of the eight domains. A four-year degree or an approved credential knocks off one year."
+      },
+      {
+        "type": "p",
+        "text": "Pass without the experience and you become an Associate of ISC2, with six years to earn it. Once you're certified, it costs 120 CPEs every three years to keep."
+      },
+      {
+        "type": "p",
+        "text": "If you're under three years in, I'd get the [SSCP](/?q=SSCP) or a role-specific cert first."
+      },
+      {
+        "type": "p",
+        "text": "An Associate badge doesn't clear an HR filter that also checks years of experience. Start with where you are, and use the [careers guide](/careers/) and the [skills matrix](/tools/skills-matrix/) to pick the next rung."
+      },
+      {
+        "type": "p",
+        "text": "If you're past five years and still putting it off, stop. The [quiz](/quiz/) is a cheap way to find your blind domains before you pay for a real attempt."
+      },
+      {
+        "type": "p",
+        "text": "Study the process order, give Domain 1 the hours it deserves, and treat every practice score as a little optimistic. Most people who fail this exam knew enough security. They answered as the engineer instead of the person who signs off."
+      }
+    ],
+    "related": [
+      {
+        "label": "Security quiz",
+        "href": "/quiz/"
+      },
+      {
+        "label": "Cybersecurity careers guide",
+        "href": "/careers/"
+      },
+      {
+        "label": "Skills matrix",
+        "href": "/tools/skills-matrix/"
+      },
+      {
+        "label": "CISSP in the glossary",
+        "href": "/?q=CISSP"
+      }
+    ]
   }
 ]
