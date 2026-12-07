@@ -7269,5 +7269,187 @@
         "href": "/?q=CISSP"
       }
     ]
+  },
+  {
+    "slug": "sle-ale-aro-risk-math",
+    "title": "SLE, ALE, and ARO: The Risk Math, Worked Out Once",
+    "description": "SLE, ALE, and ARO worked end to end on a 400-laptop fleet, including the safeguard subtraction, the exam traps, and where the risk math breaks.",
+    "category": "Explainer",
+    "author": "Parker Brissette",
+    "date": "2026-12-07",
+    "readingMinutes": 5,
+    "tags": [
+      "risk-management",
+      "sle",
+      "ale",
+      "aro",
+      "security-plus"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "Everyone learns [ALE](/?q=ALE) as the answer. It isn't. It's the middle step, and the only reason to compute it is the subtraction that comes after."
+      },
+      {
+        "type": "p",
+        "text": "So here's one question, worked all the way through with numbers you can check on a napkin."
+      },
+      {
+        "type": "p",
+        "text": "Is a $30,000-a-year disk encryption rollout worth it for a 400-laptop fleet?"
+      },
+      {
+        "type": "h2",
+        "text": "The inputs, before any formula"
+      },
+      {
+        "type": "p",
+        "text": "Every number below is an illustration I picked so the arithmetic stays readable. Swap in yours."
+      },
+      {
+        "type": "p",
+        "text": "Asset value (AV) is what one lost laptop costs you. Hardware runs about $2,000. The rest is what happens when it held customer data: forensics, outside counsel, notification letters. Call the whole thing $40,000 per incident."
+      },
+      {
+        "type": "p",
+        "text": "Exposure factor (EF) is the share of that value you actually lose when the event happens. An unencrypted laptop left in a rideshare loses all of it, so EF is 100 percent."
+      },
+      {
+        "type": "p",
+        "text": "ARO is how many times a year the event happens. Say the help desk logs 8 lost or stolen laptops a year across those 400 devices."
+      },
+      {
+        "type": "p",
+        "text": "That's 2 percent of the fleet. Hold onto that number. It's the one I'd argue with you about later."
+      },
+      {
+        "type": "h2",
+        "text": "Five numbers, in the order the exam asks"
+      },
+      {
+        "type": "p",
+        "text": "[Security+](/?q=Security%2B) SY0-701 tests this under objective 5.2, and the [CISSP](/?q=CISSP) puts it in Domain 1. Both expect the same sequence:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**SLE = AV x EF**. $40,000 x 1.0 = $40,000 per incident.",
+          "**ALE = SLE x ARO**. $40,000 x 8 = $320,000 a year.",
+          "Turn on full-disk encryption. EF drops to 5 percent, because now you lose the $2,000 of hardware and none of the data exposure. New SLE is $2,000.",
+          "**ALE after** = $2,000 x 8 = $16,000.",
+          "**Safeguard value** = ALE before minus ALE after minus annual control cost. $320,000 minus $16,000 minus $30,000 = **$274,000**."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Positive means buy. Negative means the control costs more than the risk it removes."
+      },
+      {
+        "type": "p",
+        "text": "One exam trap catches people every cycle. \"Once every four years\" is an ARO of 0.25, not 4. Write the fraction down before you multiply."
+      },
+      {
+        "type": "p",
+        "text": "And notice which number the control moved. Encryption changed EF and left ARO alone. Laptops still get lost at the same rate. A cable lock or a stricter travel policy would do the opposite, cutting ARO while EF stays put. If you can't say which one your control touches, you can't plug it into the formula honestly."
+      },
+      {
+        "type": "h2",
+        "text": "Change one guess and the answer flips"
+      },
+      {
+        "type": "p",
+        "text": "Here's where the clean $274,000 falls apart."
+      },
+      {
+        "type": "p",
+        "text": "That ARO of 8 came from a help desk count. Plenty of teams don't have one. They have a gut feeling, or an industry figure from a different company size, or nothing."
+      },
+      {
+        "type": "p",
+        "text": "Rerun it with ARO at 1. ALE before is $40,000, after is $2,000, and the safeguard value is $8,000. Still a yes, barely. Now try 0.5. ALE before is $20,000, after is $1,000, and you're at negative $11,000."
+      },
+      {
+        "type": "p",
+        "text": "Same laptops. Same control. Same cost."
+      },
+      {
+        "type": "p",
+        "text": "The only input that changed was the one you made up. The first thing I ask about any ALE is where the ARO came from, and I usually get a shrug. What I keep seeing is a single ALE on a budget slide with no source for the ARO. The CFO reasonably treats it as measured."
+      },
+      {
+        "type": "p",
+        "text": "This is the hill I'll stand on. Never put one ALE figure in front of finance. Show the range of ARO you believe, and show where the decision changes sign."
+      },
+      {
+        "type": "p",
+        "text": "(For laptops the math is half moot anyway. Most US state breach laws exempt encrypted data from notification, which makes this a legal call first)."
+      },
+      {
+        "type": "h2",
+        "text": "The once-a-decade event hides inside the average"
+      },
+      {
+        "type": "p",
+        "text": "The tail is the part ALE handles worst."
+      },
+      {
+        "type": "p",
+        "text": "Take a ransomware event you think hits once every 20 years, ARO 0.05, with a $15 million loss. ALE says $750,000 a year. That reads like a line item you can budget around."
+      },
+      {
+        "type": "p",
+        "text": "It isn't one. In 19 years out of 20 you lose nothing, and in the twentieth year you might not have a company. An annualized average can't tell a survivable loss from a fatal one."
+      },
+      {
+        "type": "p",
+        "text": "I'll be honest about the part I don't know. I can't give you a defensible ARO for ransomware at a 200-person firm, and I don't trust anyone who quotes one to two decimal places."
+      },
+      {
+        "type": "p",
+        "text": "When the number has to survive scrutiny, people move to ranges. [FAIR](/?q=FAIR), published by The Open Group as the Open FAIR standard, models frequency and magnitude as distributions and runs Monte Carlo simulations over them. The output is a loss exceedance curve. It tells you the odds of losing more than $1 million next year, or more than $5 million. Finance teams already read that shape for insurance and credit risk, so it lands better than a point estimate does. Whether you build that in a spreadsheet, a commercial FAIR platform, or a Python notebook, I genuinely don't care. Pick the one you'll keep updating."
+      },
+      {
+        "type": "h2",
+        "text": "If the 2027 budget locks this month"
+      },
+      {
+        "type": "p",
+        "text": "It's December 2026. If you're the one walking into the CFO's office before the 2027 numbers freeze, bring three things:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "The safeguard value at your best-guess ARO.",
+          "The ARO where it goes negative.",
+          "One sentence on where your ARO came from. Ticket data beats a vendor report, and a vendor report beats a guess."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "If this goes to the board too, pair it with a couple of metrics from the [board metrics tool](/tools/board-metrics/). They come with board framing already written."
+      },
+      {
+        "type": "p",
+        "text": "Learn the five formulas in order for the exam. At work, I'd spend almost all my time on ARO. It's the input the decision actually turns on."
+      }
+    ],
+    "related": [
+      {
+        "label": "SLE in the glossary",
+        "href": "/?q=SLE"
+      },
+      {
+        "label": "ALE in the glossary",
+        "href": "/?q=ALE"
+      },
+      {
+        "label": "ARO in the glossary",
+        "href": "/?q=ARO"
+      },
+      {
+        "label": "Board metrics tool",
+        "href": "/tools/board-metrics/"
+      }
+    ]
   }
 ]
