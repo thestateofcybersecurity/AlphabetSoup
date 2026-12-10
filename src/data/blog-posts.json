@@ -7451,5 +7451,190 @@
         "href": "/tools/board-metrics/"
       }
     ]
+  },
+  {
+    "slug": "vuln-management-cvss-epss-kev",
+    "title": "CVSS, EPSS, and KEV: Prioritizing Patches That Matter",
+    "description": "Why a CVSS 9.8 is not an emergency, and how to rank patches using CISA's KEV catalog first, EPSS second, and CVSS as the tiebreaker.",
+    "category": "Spotlight",
+    "author": "Parker Brissette",
+    "date": "2026-12-10",
+    "readingMinutes": 5,
+    "tags": [
+      "vulnerability-management",
+      "cvss",
+      "epss",
+      "kev",
+      "patching"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "A CVSS 9.8 isn't an emergency. It describes how bad things get if someone exploits the bug, and it says nothing about whether anyone will."
+      },
+      {
+        "type": "p",
+        "text": "What I keep seeing is a patch standard with criticals due in 15 days and highs in 30. Then half the backlog is critical, and the SLA is fiction by week two."
+      },
+      {
+        "type": "p",
+        "text": "Three free data sources fix most of that."
+      },
+      {
+        "type": "p",
+        "text": "You just have to read them in the right order, and most dashboards show them in the wrong one."
+      },
+      {
+        "type": "h2",
+        "text": "A 9.8 is severity, and that's all it is"
+      },
+      {
+        "type": "p",
+        "text": "[CVSS](/?q=CVSS) base scores come from the bug itself. Attack vector, complexity, privileges required, user interaction, impact. FIRST's own v3.1 specification says the score measures severity, not risk."
+      },
+      {
+        "type": "p",
+        "text": "That would be fine if severe bugs were rare. They aren't. [NVD](/?q=NVD) took in roughly 40,000 [CVEs](/?q=CVE) in 2024, and a big share of them scored 7.0 or higher."
+      },
+      {
+        "type": "p",
+        "text": "Sort that pile by base score and you get a ranked list of things that could hurt you. It can't tell you which ones will."
+      },
+      {
+        "type": "p",
+        "text": "CVSS 4.0 came out in November 2023 with threat metrics meant to close this gap. I don't know yet whether it will. Most NVD records and most scanner exports still carry 3.1 scores."
+      },
+      {
+        "type": "h2",
+        "text": "EPSS answers the question CVSS skipped"
+      },
+      {
+        "type": "p",
+        "text": "[EPSS](/?q=EPSS), also from FIRST, estimates the probability that a CVE sees exploitation activity in the next 30 days. It's a number from 0 to 1, updated daily, with a percentile next to it."
+      },
+      {
+        "type": "p",
+        "text": "The model is trained on what attackers actually hit. Version 3 shipped in March 2023 and was a real jump in accuracy over the first two."
+      },
+      {
+        "type": "p",
+        "text": "Most CVEs score tiny."
+      },
+      {
+        "type": "p",
+        "text": "Plenty of 9.8s sit under 1 percent, and that's the whole value of it. It gives you permission to leave a scary number in the normal patch cycle."
+      },
+      {
+        "type": "p",
+        "text": "It has a blind spot, though. A CVE that went public this morning has almost no data behind it, so the score trails reality for the first few days. KEV covers that gap."
+      },
+      {
+        "type": "h2",
+        "text": "KEV is the list I won't argue about"
+      },
+      {
+        "type": "p",
+        "text": "CISA launched the [Known Exploited Vulnerabilities](/?q=KEV) catalog in November 2021 alongside BOD 22-01. Every entry has confirmed exploitation in the wild. Not likely. Confirmed."
+      },
+      {
+        "type": "p",
+        "text": "Federal civilian agencies got two weeks to fix the newer entries. You probably aren't bound by that directive. I'd hold you to it anyway for anything on your internet edge."
+      },
+      {
+        "type": "p",
+        "text": "This is my hill. A KEV entry on an internet-facing system doesn't go to the change board for a debate about priority. It gets patched or mitigated this week, and the CAB hears about it after."
+      },
+      {
+        "type": "p",
+        "text": "I'd rather see a team close every KEV entry and miss a dozen highs than the reverse."
+      },
+      {
+        "type": "p",
+        "text": "Log4Shell, CVE-2021-44228, went into the catalog on December 10, 2021. Five years ago today. CVSS 10, EPSS near the top of the scale, KEV on day one. Easy call."
+      },
+      {
+        "type": "p",
+        "text": "Most calls aren't that easy."
+      },
+      {
+        "type": "p",
+        "text": "(The catalog also flags entries with known ransomware use. That column is the first filter I'd run on a Monday morning)."
+      },
+      {
+        "type": "h2",
+        "text": "The order, and the part I don't care about"
+      },
+      {
+        "type": "p",
+        "text": "Here's the rule I'd write. It fits on an index card."
+      },
+      {
+        "type": "list",
+        "items": [
+          "**In KEV and internet-facing.** Patch or mitigate within 7 days.",
+          "**In KEV, internal only.** 14 days, which matches the BOD 22-01 clock.",
+          "**Not in KEV, EPSS above your cutoff.** 30 days.",
+          "**Everything else.** Normal cycle, sorted by CVSS inside the batch."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Notice where CVSS ended up. It's the tiebreaker, and it's good at that job."
+      },
+      {
+        "type": "p",
+        "text": "People ask what EPSS cutoff to use. 0.1? 0.2? The 90th percentile? I honestly don't care which one you pick. Write one down, then check after a quarter whether it hands your team a workload they can actually finish."
+      },
+      {
+        "type": "p",
+        "text": "If you want more nuance than a four-row table, CISA's [SSVC](/?q=SSVC) decision tree adds mission impact to exploitation status. It's heavier, and most small teams won't keep it up."
+      },
+      {
+        "type": "h2",
+        "text": "Before you rewrite the standard for 2027"
+      },
+      {
+        "type": "p",
+        "text": "If you're the one rewriting the vulnerability management standard before the 2027 audit cycle, drop the severity-only table. An auditor wants a documented, risk-based rule and evidence you followed it. A KEV entry left open on a VPN appliance for 40 days is a serious finding. A late CVSS 7 on a print server barely registers."
+      },
+      {
+        "type": "p",
+        "text": "Wiring it up is cheap. KEV publishes as JSON and CSV. EPSS has a free API and a daily CSV file. Several commercial scanners already show an EPSS score or a KEV flag next to the CVSS column, so check yours before you build anything."
+      },
+      {
+        "type": "p",
+        "text": "If you're interviewing for a vulnerability management role, this is also your answer when someone asks how you'd prioritize 10,000 findings."
+      },
+      {
+        "type": "p",
+        "text": "Saying \"start with the criticals\" is the answer the interviewer is hoping you'll get past."
+      },
+      {
+        "type": "p",
+        "text": "Point the same rule at dependency findings in your [secure SDLC](/tools/ssdlc/) pipeline. A vulnerable library in a build is still a CVE, and it gets the same four rows."
+      },
+      {
+        "type": "p",
+        "text": "So read the three backwards from how most dashboards show them. KEV first. EPSS second. CVSS breaks the ties."
+      }
+    ],
+    "related": [
+      {
+        "label": "CVSS in the glossary",
+        "href": "/?q=CVSS"
+      },
+      {
+        "label": "KEV in the glossary",
+        "href": "/?q=KEV"
+      },
+      {
+        "label": "EPSS in the glossary",
+        "href": "/?q=EPSS"
+      },
+      {
+        "label": "Secure SDLC tool",
+        "href": "/tools/ssdlc/"
+      }
+    ]
   }
 ]
