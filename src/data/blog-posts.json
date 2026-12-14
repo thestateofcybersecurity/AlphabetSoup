@@ -7636,5 +7636,221 @@
         "href": "/tools/ssdlc/"
       }
     ]
+  },
+  {
+    "slug": "cmmc-for-manufacturers",
+    "title": "CMMC and NIST 800-171 for Defense Manufacturers",
+    "description": "CMMC Level 2 adds no new controls to DFARS 7012. A five-step order for defense manufacturers: find the CUI, shrink scope, score honestly, book early.",
+    "category": "Explainer",
+    "author": "Parker Brissette",
+    "date": "2026-12-14",
+    "readingMinutes": 5,
+    "tags": [
+      "cmmc",
+      "nist-800-171",
+      "cui",
+      "defense",
+      "compliance"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "CMMC isn't a new security standard."
+      },
+      {
+        "type": "p",
+        "text": "At Level 2 it adds zero controls to what your defense contract already asks for. [DFARS](/?q=DFARS) 252.204-7012 has required the 110 requirements in NIST SP 800-171 since December 31, 2017."
+      },
+      {
+        "type": "p",
+        "text": "[CMMC](/?q=CMMC) is the part where somebody finally checks."
+      },
+      {
+        "type": "p",
+        "text": "What I keep seeing is manufacturers treating it like a brand-new project with a brand-new budget line. Most of them signed that clause years ago."
+      },
+      {
+        "type": "p",
+        "text": "The clock is real now. Phase 2 of the rollout began November 10, 2026, and that's the phase where Level 2 contracts start requiring a third-party certification instead of a self-score."
+      },
+      {
+        "type": "p",
+        "text": "Here's the order I'd do it in if the shop were mine."
+      },
+      {
+        "type": "h2",
+        "text": "1. Find the drawings first"
+      },
+      {
+        "type": "p",
+        "text": "A manufacturer's [CUI](/?q=CUI) is mostly technical data. Drawings, specs, 3D models, the material the CUI Registry files under [Controlled Technical Information](/?q=CTI)."
+      },
+      {
+        "type": "p",
+        "text": "It shows up by email from the prime. Then it gets copied."
+      },
+      {
+        "type": "p",
+        "text": "It lands on the engineering share, a quality inspector's laptop, and the CAM workstation."
+      },
+      {
+        "type": "p",
+        "text": "Sometimes it rides a USB stick out to the floor."
+      },
+      {
+        "type": "p",
+        "text": "(CNC programs are the copy people forget. A G-code file written from a controlled drawing is derived from CUI, and it sits on a controller nobody has patched since install day.)"
+      },
+      {
+        "type": "p",
+        "text": "I'd map that flow before buying a single license. A whiteboard and a week of asking \"where does the drawing go next?\" will beat any discovery tool on the market in 2026."
+      },
+      {
+        "type": "h2",
+        "text": "2. Draw the smallest boundary you can defend"
+      },
+      {
+        "type": "p",
+        "text": "Scope is the whole job for a shop under 100 people."
+      },
+      {
+        "type": "p",
+        "text": "Every system that stores or moves CUI is in the assessment. So is anything that protects those systems, like the firewall and the identity provider."
+      },
+      {
+        "type": "p",
+        "text": "So shrink it. The usual pattern is an enclave, where CUI lives in one tenant or one VDI pool and the rest of the business stays out."
+      },
+      {
+        "type": "p",
+        "text": "For email and files, most shops land in Microsoft 365 GCC High. The 7012 clause wants cloud that meets the FedRAMP Moderate baseline, and [ITAR](/?q=ITAR) data has residency rules of its own."
+      },
+      {
+        "type": "p",
+        "text": "A hosted enclave vendor or your own GCC High tenant? I genuinely don't care which one you pick."
+      },
+      {
+        "type": "p",
+        "text": "Pick the one your team can still run when the only admin is on vacation."
+      },
+      {
+        "type": "p",
+        "text": "Whichever it is, get the 7012 reporting duty into its contract. A cyber incident touching CUI has to reach DoD within 72 hours, and your provider's logs are half the report."
+      },
+      {
+        "type": "p",
+        "text": "The shop floor is where I'd slow down. If the CAM station pushes programs to a Haas or a Mazak over the network, those controllers just joined your scope."
+      },
+      {
+        "type": "h2",
+        "text": "3. Score it like someone else will check"
+      },
+      {
+        "type": "p",
+        "text": "Your Level 2 self-score goes into SPRS. Perfect is 110. The DoD scoring method subtracts 5, 3, or 1 point for each unmet requirement, so the floor is -203."
+      },
+      {
+        "type": "p",
+        "text": "This is my hill."
+      },
+      {
+        "type": "p",
+        "text": "I'd take a low honest score over an inflated 110 every single time. That number is a representation to the federal government, and somebody at your company signs it."
+      },
+      {
+        "type": "p",
+        "text": "DOJ launched its Civil Cyber-Fraud Initiative in October 2021."
+      },
+      {
+        "type": "p",
+        "text": "In July 2022, Aerojet Rocketdyne paid $9 million to settle False Claims Act allegations tied to its cybersecurity compliance."
+      },
+      {
+        "type": "p",
+        "text": "A 110 with no [System Security Plan](/?q=SSP) behind it is the score that worries me most. Write the SSP first, then score against what it says."
+      },
+      {
+        "type": "p",
+        "text": "The [800-171 self-assessment](/assess/cmmc/) on this site walks all 110 requirements, tiered by CMMC level. It shows you which gaps cost 5 points and which cost 1."
+      },
+      {
+        "type": "p",
+        "text": "A POA&M won't rescue a bad score. You need at least 88 of 110 for conditional status, and only 1-point requirements can be deferred."
+      },
+      {
+        "type": "p",
+        "text": "Then you get 180 days to close them."
+      },
+      {
+        "type": "h2",
+        "text": "4. Ignore Level 3."
+      },
+      {
+        "type": "p",
+        "text": "Almost nobody reading this needs it. Level 3 stacks 24 requirements from NIST SP 800-172 on top of Level 2, and DCMA's DIBCAC does the assessing."
+      },
+      {
+        "type": "p",
+        "text": "Your contracting officer will tell you if you're on that list. Phase 3 doesn't start until November 2027 anyway."
+      },
+      {
+        "type": "p",
+        "text": "The opposite case is more common than people think. If a shop only ever touches FCI, it's a Level 1 job: 15 requirements from FAR 52.204-21, self-assessed every year."
+      },
+      {
+        "type": "p",
+        "text": "No POA&M allowed there. Every one has to be met."
+      },
+      {
+        "type": "h2",
+        "text": "5. Book the assessor before you're ready"
+      },
+      {
+        "type": "p",
+        "text": "If you're the IT lead at a supplier and your prime just asked for CMMC status on the next RFQ, call a C3PAO this quarter."
+      },
+      {
+        "type": "p",
+        "text": "Don't wait until remediation is done."
+      },
+      {
+        "type": "p",
+        "text": "I don't know yet whether there are enough authorized assessors to cover Phase 2 demand. A booked date costs you little, and it gives remediation a deadline that isn't imaginary."
+      },
+      {
+        "type": "p",
+        "text": "I'm in the same spot on revisions. NIST published 800-171 Rev 3 in May 2024 with 97 requirements, and CMMC still assesses against Rev 2."
+      },
+      {
+        "type": "p",
+        "text": "When that switch happens is anyone's guess."
+      },
+      {
+        "type": "p",
+        "text": "Before any of it, run the [regulatory mapper](/tools/reg-mapper/). Plenty of defense shops also carry ITAR or state privacy obligations, and those change where your data is allowed to sit."
+      },
+      {
+        "type": "p",
+        "text": "CMMC Level 2 is the 2017 homework, graded in 2026. Start with the drawings."
+      }
+    ],
+    "related": [
+      {
+        "label": "CMMC in plain English",
+        "href": "/assess/cmmc/"
+      },
+      {
+        "label": "Regulatory applicability mapper",
+        "href": "/tools/reg-mapper/"
+      },
+      {
+        "label": "CUI in the glossary",
+        "href": "/?q=CUI"
+      },
+      {
+        "label": "CMMC in the glossary",
+        "href": "/?q=CMMC"
+      }
+    ]
   }
 ]
