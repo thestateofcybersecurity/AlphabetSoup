@@ -7852,5 +7852,186 @@
         "href": "/?q=CMMC"
       }
     ]
+  },
+  {
+    "slug": "portfolio-projects-that-land-jobs",
+    "title": "Cybersecurity Portfolio Projects That Actually Land Jobs",
+    "description": "A home lab alone won't get you hired. Two portfolio projects that do: a tested detection rule and a written incident analysis, plus one script.",
+    "category": "Career",
+    "author": "Parker Brissette",
+    "date": "2026-12-17",
+    "readingMinutes": 5,
+    "tags": [
+      "career",
+      "portfolio",
+      "home-lab",
+      "detection-engineering",
+      "job-search"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "Everyone says build a home lab. That advice is half right, and the wrong half is costing people interviews."
+      },
+      {
+        "type": "p",
+        "text": "A lab proves you can follow a tutorial. Thousands of applicants have the same Proxmox box and the same screenshot of a Splunk dashboard with nothing on it."
+      },
+      {
+        "type": "p",
+        "text": "What gets a callback is proof you can think. Something fired, you looked at it, and you wrote down why."
+      },
+      {
+        "type": "p",
+        "text": "What I keep seeing on entry-level resumes is a lab section that lists software and a certifications section that lists acronyms. Neither one tells me what you'd do on a Tuesday in a [SOC](/?q=SOC)."
+      },
+      {
+        "type": "h2",
+        "text": "Where the lab crowd is right"
+      },
+      {
+        "type": "p",
+        "text": "I'll concede the foundation. You can't write a detection for a log source you've never seen, and you can't see logs without something generating them."
+      },
+      {
+        "type": "p",
+        "text": "So yes, build it. A used mini PC running Proxmox with a Windows 11 VM, a domain controller, and one Linux box is plenty for 2027 job hunting."
+      },
+      {
+        "type": "p",
+        "text": "Which [SIEM](/?q=SIEM) you ship the logs to? I genuinely don't care. Wazuh, Security Onion, Elastic, or Splunk Free with its 500 MB a day cap. Pick the one that installs on your hardware this weekend."
+      },
+      {
+        "type": "p",
+        "text": "Where I part ways is treating the lab as the project."
+      },
+      {
+        "type": "p",
+        "text": "It's the workbench. Nobody hires a carpenter because they own a workbench."
+      },
+      {
+        "type": "h2",
+        "text": "Build a detection, then prove it fires"
+      },
+      {
+        "type": "p",
+        "text": "This is the project I'd put first on any SOC analyst portfolio."
+      },
+      {
+        "type": "p",
+        "text": "Pick one [MITRE ATT&CK](/?q=MITRE%20ATT%26CK) technique. T1059.001, PowerShell, is the classic because every Windows lab can generate it in about five minutes."
+      },
+      {
+        "type": "p",
+        "text": "Write the rule in Sigma so it isn't tied to one vendor. Then run the matching Atomic Red Team test against your Windows VM and show the alert landing in your SIEM."
+      },
+      {
+        "type": "p",
+        "text": "The repo should hold four things:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "The Sigma rule.",
+          "The exact Atomic Red Team test number and command you ran.",
+          "A screenshot of the hit, with the timestamp visible.",
+          "A short paragraph on the false positives you saw and the exclusion you added for them."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "That last item is the one I'd read first. If the rule also fired on your own admin scripts, say so. Detection engineers spend a lot of their week tuning, and a candidate who already tuned something is a candidate who has done the job once."
+      },
+      {
+        "type": "h2",
+        "text": "Write up something that already happened"
+      },
+      {
+        "type": "p",
+        "text": "The most underrated portfolio piece costs nothing and needs no lab."
+      },
+      {
+        "type": "p",
+        "text": "Take a public incident and write it the way an analyst would. Start with the timeline and initial access, then name the detection that would have caught it."
+      },
+      {
+        "type": "p",
+        "text": "CVE-2024-3094, the xz utils backdoor, is a great one to start with."
+      },
+      {
+        "type": "p",
+        "text": "(It was caught in March 2024 because Andres Freund, a Microsoft engineer, noticed SSH logins on his Debian test box running about 500 milliseconds slow and burning CPU. A half-second anomaly beat years of patient social engineering.)"
+      },
+      {
+        "type": "p",
+        "text": "Log4Shell, CVE-2021-44228, works too. So does anything on CISA's [KEV](/?q=KEV) catalog with a vendor advisory you can quote."
+      },
+      {
+        "type": "p",
+        "text": "Here's my hill. A clear 1,000-word write-up beats a lab screenshot every time, because writing is the job. Tickets, incident reports, and the 2 a.m. email to the CIO all depend on it. If you can't explain what you found, the hiring manager has to assume you didn't find it."
+      },
+      {
+        "type": "h2",
+        "text": "Automate one boring thing"
+      },
+      {
+        "type": "p",
+        "text": "Pick a task you'd hate doing by hand, then script it."
+      },
+      {
+        "type": "p",
+        "text": "My favorite starter is a Python script that pulls the CISA KEV JSON feed every morning and checks it against a software inventory CSV. On a match, it posts to a Slack channel or opens a ticket. It fits in under 100 lines."
+      },
+      {
+        "type": "p",
+        "text": "Put it on GitHub with a README that says what problem it solves before it says how to install it. Hiring managers skim. Lead with the why."
+      },
+      {
+        "type": "p",
+        "text": "One thing I honestly don't know yet. In December 2026, any chatbot can write a polished README in thirty seconds, and I can't tell how much reviewers discount that polish now. My guess is the commit history matters more than the prose. I'd keep commits small and messages real, just in case."
+      },
+      {
+        "type": "h2",
+        "text": "Before the January applications go out"
+      },
+      {
+        "type": "p",
+        "text": "If you're finishing a bootcamp this month with applications due after the holidays, don't start five projects. Ship two."
+      },
+      {
+        "type": "p",
+        "text": "One detection with its test. One write-up of a real incident. Link both at the top of your resume, above the certifications, with a single sentence each on what you found."
+      },
+      {
+        "type": "p",
+        "text": "Then check the [career paths](/careers/) page to see which roles those two projects actually speak to. A detection project points at SOC and detection engineering. A strong write-up points at incident response and [GRC](/?q=GRC), which hires writers more than people expect. The [tools](/tools/) section has more ideas for a third project if you want one in February."
+      },
+      {
+        "type": "p",
+        "text": "Your lab is where you practice. Your portfolio is where someone else can watch you think, and that's the only part a hiring manager will ever see."
+      }
+    ],
+    "related": [
+      {
+        "label": "Cybersecurity career paths",
+        "href": "/careers/"
+      },
+      {
+        "label": "Security tools",
+        "href": "/tools/"
+      },
+      {
+        "label": "SIEM in the glossary",
+        "href": "/?q=SIEM"
+      },
+      {
+        "label": "KEV in the glossary",
+        "href": "/?q=KEV"
+      },
+      {
+        "label": "MITRE ATT&CK in the glossary",
+        "href": "/?q=MITRE%20ATT%26CK"
+      }
+    ]
   }
 ]
