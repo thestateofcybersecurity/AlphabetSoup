@@ -7852,5 +7852,159 @@
         "href": "/?q=CMMC"
       }
     ]
+  },
+  {
+    "slug": "portfolio-projects-that-land-jobs",
+    "title": "Cybersecurity Portfolio Projects That Actually Land Jobs",
+    "description": "A home lab teaches you. The writeup gets you hired. Three portfolio projects hiring managers actually read: a detection, a work script, a CVE brief.",
+    "category": "Career",
+    "author": "Parker Brissette",
+    "date": "2026-12-21",
+    "readingMinutes": 5,
+    "tags": [
+      "career",
+      "portfolio",
+      "home-lab",
+      "detection-engineering",
+      "job-search"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "Everyone tells people breaking into security to build a home lab. That advice is half right, and the missing half is why most portfolios don't get anyone hired."
+      },
+      {
+        "type": "p",
+        "text": "The lab teaches you. The writeup is what gets read."
+      },
+      {
+        "type": "p",
+        "text": "What I keep seeing is a GitHub link with 40 commits and a README whose only heading is Home Lab Setup. A hiring manager clicks it, reads the top, and moves on. Nobody is cloning your repo to run docker compose."
+      },
+      {
+        "type": "h2",
+        "text": "The lab is fine. I'll concede that much"
+      },
+      {
+        "type": "p",
+        "text": "The home lab crowd isn't wrong about the learning. Standing up Wazuh on a spare box, pointing two Windows VMs at it, and breaking things on purpose teaches more [SIEM](/?q=SIEM) than most courses I've seen."
+      },
+      {
+        "type": "p",
+        "text": "(Wazuh started life in 2015 as a fork of OSSEC. That's why its rule files are still XML and feel older than the dashboard on top.)"
+      },
+      {
+        "type": "p",
+        "text": "Splunk Free will index 500 MB a day, which is plenty for a lab. Elastic and Security Onion work too. I don't care which one you pick. The person reading your portfolio won't either."
+      },
+      {
+        "type": "p",
+        "text": "Where I part ways is the next step. People finish the build and post a screenshot of the dashboard. A dashboard proves you followed an install guide."
+      },
+      {
+        "type": "h2",
+        "text": "One detection, written up properly, beats the whole lab"
+      },
+      {
+        "type": "p",
+        "text": "If a junior portfolio could only have one project in it, I'd want a single detection taken end to end."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Pick one technique. [T1059.001](https://attack.mitre.org/techniques/T1059/001/), PowerShell, is a good first one because the logs are free and attackers lean on it constantly.",
+          "Generate the activity in your lab and capture the raw event. Turn on script block logging and grab Event ID 4104.",
+          "Write the rule in [Sigma](https://github.com/SigmaHQ/sigma) so it converts to whatever SIEM the employer runs.",
+          "Show what fired that shouldn't have, then show the tuning.",
+          "Say what it still misses."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "That last item is the one that gets you hired. A junior who can explain where their own rule is blind sounds like someone who has already worked a [SOC](/?q=SOC) queue."
+      },
+      {
+        "type": "p",
+        "text": "This is the hill for me."
+      },
+      {
+        "type": "p",
+        "text": "One rule with its false positives written up beats forty screenshots of a dashboard. I'd take it over a TryHackMe badge count every time, and I like TryHackMe."
+      },
+      {
+        "type": "h2",
+        "text": "The project that fixes something at your current job"
+      },
+      {
+        "type": "p",
+        "text": "My standing advice for breaking in is to start where you are. I know more people who landed their first security role at the company they already worked for than people who got there by applying cold."
+      },
+      {
+        "type": "p",
+        "text": "So the strongest portfolio project often isn't in a lab at all."
+      },
+      {
+        "type": "p",
+        "text": "It's the script you wrote because the help desk kept missing stale accounts. Say it calls Microsoft Graph, pulls every Entra ID account with no sign-in for 90 days, and drops a CSV in the ticket queue. That is real [IAM](/?q=IAM) work. Somebody's audit finding just got smaller."
+      },
+      {
+        "type": "p",
+        "text": "Write it up with a before and after. The number of accounts the first run caught is what a hiring manager remembers. Use the real count, and scrub anything your employer wouldn't want public. If you can, put the hours saved next to it using the [automation ROI calculator](/tools/automation-roi/). That shows you can talk to whoever owns the budget."
+      },
+      {
+        "type": "h2",
+        "text": "Brief a real CVE like your boss asked for it"
+      },
+      {
+        "type": "p",
+        "text": "The third project costs one evening. Pick a vulnerability that was actually exploited and write the one-page brief you'd send your manager the morning it dropped."
+      },
+      {
+        "type": "p",
+        "text": "[CVE-2024-3400](/?q=CVE) is a good one to practice on. Palo Alto disclosed it in April 2024, a command injection in PAN-OS GlobalProtect rated CVSS 10.0, and it was being exploited before a fix shipped. CISA put it on the [KEV](/?q=KEV) catalog that same week."
+      },
+      {
+        "type": "p",
+        "text": "Say who should care, what to check first, and what you'd do in the days before a patch exists. Keep it to one page. Pasting the NVD description proves you can read. Deciding what a 200-person company does by Friday is the part that shows judgment."
+      },
+      {
+        "type": "h2",
+        "text": "Before you hit apply in January"
+      },
+      {
+        "type": "p",
+        "text": "If you're polishing a portfolio over the December 2026 holidays so it's ready when new postings open up in January, cut it down. Three projects is enough. Each README should lead with the problem and end with what's still broken."
+      },
+      {
+        "type": "p",
+        "text": "Here's what I honestly don't know. I can't tell you whether the applicant tracking systems most employers run do anything useful with a GitHub link. My guess is a lot of them flatten it to text and no human sees it until the phone screen. So put the one-line result of each project on the resume itself, not only behind the link."
+      },
+      {
+        "type": "p",
+        "text": "Then check what you built against the [skills matrix](/tools/skills-matrix/) and the [careers guide](/careers/) to see which role it actually argues for. The detection project argues for a SOC seat. The Graph script argues for IAM or security engineering. The CVE brief works for almost anything, including [GRC](/?q=GRC)."
+      },
+      {
+        "type": "p",
+        "text": "Build the lab. Then write about one thing in it like somebody is going to read it, because somebody is."
+      }
+    ],
+    "related": [
+      {
+        "label": "Cybersecurity careers guide",
+        "href": "/careers/"
+      },
+      {
+        "label": "Skills matrix",
+        "href": "/tools/skills-matrix/"
+      },
+      {
+        "label": "All security tools",
+        "href": "/tools/"
+      },
+      {
+        "label": "SIEM in the glossary",
+        "href": "/?q=SIEM"
+      }
+    ]
   }
 ]
