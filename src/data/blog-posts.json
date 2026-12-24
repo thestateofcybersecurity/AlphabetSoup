@@ -7852,5 +7852,185 @@
         "href": "/?q=CMMC"
       }
     ]
+  },
+  {
+    "slug": "portfolio-projects-that-land-jobs",
+    "title": "Cybersecurity Portfolio Projects That Actually Land Jobs",
+    "description": "A home lab isn't a portfolio. One finished project with a clear write-up is. Detections, automations, and analysis hiring managers will read.",
+    "category": "Career",
+    "author": "Parker Brissette",
+    "date": "2026-12-24",
+    "readingMinutes": 5,
+    "tags": [
+      "careers",
+      "portfolio",
+      "home-lab",
+      "soc",
+      "job-search"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "\"Build a home lab\" is the most repeated career advice in security, and it's only half right."
+      },
+      {
+        "type": "p",
+        "text": "The lab is fine. I've got nothing against Proxmox on a used Dell."
+      },
+      {
+        "type": "p",
+        "text": "But a lab nobody can see isn't a portfolio. It's a hobby with a power bill."
+      },
+      {
+        "type": "p",
+        "text": "A hiring manager can't log into your basement."
+      },
+      {
+        "type": "p",
+        "text": "What I keep seeing is GitHub profiles with a dozen forked repos, no README, and a last commit from 2023."
+      },
+      {
+        "type": "p",
+        "text": "That tells me you know where the Fork button is. It doesn't tell me how you think when an alert fires at 2 a.m."
+      },
+      {
+        "type": "p",
+        "text": "A Security+ gets you past the resume filter. The project is what you talk about once you're in the room."
+      },
+      {
+        "type": "h2",
+        "text": "Where the lab crowd is right"
+      },
+      {
+        "type": "p",
+        "text": "Hands-on time beats theory, and you can't fake it in an interview. Ask someone who's actually stood up a [SIEM](/?q=SIEM) what broke first. They'll answer in two seconds, usually with a story about a parser that choked on timestamps or a disk that filled up overnight."
+      },
+      {
+        "type": "p",
+        "text": "It doesn't have to cost anything either. Splunk Free indexes 500 MB a day, which is more than a three-VM lab will produce. Wazuh is free. (Security Onion is free too, but read its hardware page before you try it on an old laptop. It wants more RAM than you'd guess.)"
+      },
+      {
+        "type": "p",
+        "text": "So build it. I just don't think the build is the thing you hand over."
+      },
+      {
+        "type": "h2",
+        "text": "Finish one project and write it up"
+      },
+      {
+        "type": "p",
+        "text": "My favorite starter project is a detection. Write a Sigma rule for PowerShell launched with an encoded command, which is ATT&CK T1059.001. Fire it in your lab with the Atomic Red Team test for that technique and catch it. Then tune out the false positives from your own admin scripts."
+      },
+      {
+        "type": "p",
+        "text": "Keep the rule and the write-up in the same repo so nobody has to hunt for either."
+      },
+      {
+        "type": "p",
+        "text": "Now write a page about it. What you were trying to catch. Which Sysmon event ID 1 fields you keyed on. What fired that shouldn't have, and what you changed."
+      },
+      {
+        "type": "p",
+        "text": "That last part is the interview."
+      },
+      {
+        "type": "p",
+        "text": "Anybody can copy a rule out of the SigmaHQ repo. Explaining why you excluded one parent process is what a [SOC](/?q=SOC) lead is listening for."
+      },
+      {
+        "type": "p",
+        "text": "An automation project works the same way. Write a short Python script that pulls the CISA [KEV](/?q=KEV) catalog every morning and diffs it against a list of software you run. CISA has published that catalog since November 2021, and the JSON feed is free."
+      },
+      {
+        "type": "p",
+        "text": "It's a small script. It's also something a real team would schedule, and it shows you know KEV exists. Plenty of applicants don't."
+      },
+      {
+        "type": "h2",
+        "text": "The write-up is the hill I'll die on"
+      },
+      {
+        "type": "p",
+        "text": "If you only do one project, make it a written analysis. Log4Shell turned five this month. CVE-2021-44228 went public in December 2021, and a clear two-page post on how it worked and how you'd hunt for it in your own logs still lands in 2026."
+      },
+      {
+        "type": "p",
+        "text": "Or take a public incident report and summarize it twice. Once for an executive in 300 words, once for an analyst in a page. Same facts, two readers. The 300-word version takes longer to write."
+      },
+      {
+        "type": "p",
+        "text": "That's most of the job. You'll spend more hours writing findings for people who don't care about the protocol than you'll spend in a terminal."
+      },
+      {
+        "type": "p",
+        "text": "Recruiters skim. The SOC lead who interviews you second actually reads."
+      },
+      {
+        "type": "p",
+        "text": "Here's what I don't know yet. Anyone can generate a clean write-up in ten seconds now, so I'm not sure how much a polished post signals by 2027. My guess is the specific stuff holds its value. Your own alert screenshot, the false positive you actually hit, the event count from your own lab. Those are hard to fake without it showing."
+      },
+      {
+        "type": "h2",
+        "text": "Getting it in front of someone"
+      },
+      {
+        "type": "p",
+        "text": "If you're sending SOC analyst applications before budgets reset in January, skip the personal website. Do one thing this week."
+      },
+      {
+        "type": "p",
+        "text": "Pin your best project to the top of your GitHub profile with a README that opens on the result, not the setup steps. GitHub gives you six pin slots, and one good repo in slot one beats six mediocre ones."
+      },
+      {
+        "type": "p",
+        "text": "Then put the link on your resume, one line under the project name, not buried in a skills block. Name the technique in plain words, like this."
+      },
+      {
+        "type": "quote",
+        "text": "Detected encoded PowerShell (T1059.001) in a Sysmon and Splunk lab, then tuned out false positives from my own admin scripts."
+      },
+      {
+        "type": "p",
+        "text": "If you can't write that line yet, the project isn't done."
+      },
+      {
+        "type": "p",
+        "text": "I don't care whether you use Splunk or Elastic, Proxmox or VirtualBox. Nobody hiring a junior analyst cares much either. They want to hear you explain a choice."
+      },
+      {
+        "type": "p",
+        "text": "The [skills matrix](/tools/skills-matrix/) shows which skills map to which role, and the [careers page](/careers/) breaks down the roles themselves. Pick one role and build toward it."
+      },
+      {
+        "type": "p",
+        "text": "The [free tools](/tools/) here are a decent source of project ideas too, if you want something to take apart."
+      },
+      {
+        "type": "p",
+        "text": "Build the lab. Then write about it like somebody has to read it, because somebody does."
+      }
+    ],
+    "related": [
+      {
+        "label": "Cybersecurity careers",
+        "href": "/careers/"
+      },
+      {
+        "label": "Skills matrix",
+        "href": "/tools/skills-matrix/"
+      },
+      {
+        "label": "Free security tools",
+        "href": "/tools/"
+      },
+      {
+        "label": "Learning roadmap",
+        "href": "/roadmap/"
+      },
+      {
+        "label": "SIEM in the glossary",
+        "href": "/?q=SIEM"
+      }
+    ]
   }
 ]
