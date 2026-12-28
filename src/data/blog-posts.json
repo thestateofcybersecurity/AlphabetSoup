@@ -7852,5 +7852,205 @@
         "href": "/?q=CMMC"
       }
     ]
+  },
+  {
+    "slug": "portfolio-projects-that-land-jobs",
+    "title": "Cybersecurity Portfolio Projects That Actually Land Jobs",
+    "description": "A home lab proves you can follow a tutorial. The write-up proves you can do the job. Four portfolio projects and how to present them to hiring managers.",
+    "category": "Career",
+    "author": "Parker Brissette",
+    "date": "2026-12-28",
+    "readingMinutes": 5,
+    "tags": [
+      "career",
+      "portfolio",
+      "home-lab",
+      "job-search"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "Everyone tells new people to build a home lab. That advice is half right, and the missing half is the part that gets you hired."
+      },
+      {
+        "type": "p",
+        "text": "A lab proves you can follow a tutorial. Hiring managers already assume you can."
+      },
+      {
+        "type": "p",
+        "text": "What they can't assume is that you can explain what you found to someone who wasn't there. That's most of the job in a [SOC](/?q=SOC), and a portfolio is the only place a junior candidate gets to show it."
+      },
+      {
+        "type": "h2",
+        "text": "The home lab advice is half right"
+      },
+      {
+        "type": "p",
+        "text": "I'll concede the lab. You need somewhere to break things, and it can be cheap."
+      },
+      {
+        "type": "p",
+        "text": "An old laptop running Proxmox, a Windows 11 evaluation VM, a Kali box and a free [SIEM](/?q=SIEM) will cover a year of learning."
+      },
+      {
+        "type": "p",
+        "text": "(Splunk's free license caps you at 500 MB of indexing a day. That sounds tiny until you notice a two-VM lab barely dents it.)"
+      },
+      {
+        "type": "p",
+        "text": "Here's where I get off the bus."
+      },
+      {
+        "type": "p",
+        "text": "What I keep seeing is a resume with a GitHub link that opens to a folder of screenshots and a one-line README. Nobody reading it can tell what the person learned or what broke."
+      },
+      {
+        "type": "p",
+        "text": "That's a lab. It isn't a portfolio."
+      },
+      {
+        "type": "h2",
+        "text": "The write-up is the project"
+      },
+      {
+        "type": "p",
+        "text": "This is my hill."
+      },
+      {
+        "type": "p",
+        "text": "A project without a written explanation doesn't count, and I'd rather read one good write-up than click through ten repos."
+      },
+      {
+        "type": "p",
+        "text": "A good one answers four questions in plain sentences. What did you set out to test? What did you build? What happened that you didn't expect? What would you change next time?"
+      },
+      {
+        "type": "p",
+        "text": "The third question gets interviews. Anyone can paste a finished config."
+      },
+      {
+        "type": "p",
+        "text": "Say your first detection fired on every scheduled task on a clean machine. Write that down, plus how you tuned it. Now a hiring manager knows you've sat with noisy data."
+      },
+      {
+        "type": "p",
+        "text": "Keep it under about 1,000 words. Whoever reads it is doing so between tickets."
+      },
+      {
+        "type": "p",
+        "text": "Put it in the README itself, not a linked PDF. The GitHub link on your resume lands there, and a reviewer won't click twice."
+      },
+      {
+        "type": "p",
+        "text": "If you want a skeleton to borrow, the [runbook generator](/tools/runbook/) spits out an incident structure with decision points and an escalation ladder. Steal the headings."
+      },
+      {
+        "type": "h2",
+        "text": "Four projects worth a weekend each"
+      },
+      {
+        "type": "p",
+        "text": "These are uneven on purpose. Each one shows a different thing a team would actually pay for."
+      },
+      {
+        "type": "list",
+        "items": [
+          "**A detection, end to end.** Run the Atomic Red Team test for [MITRE ATT&CK](/?q=MITRE%20ATT%26CK) T1059.001 (PowerShell). Write a Sigma rule that catches it. Then document every false positive you tuned out.",
+          "**An automation that saves real time.** A Python script that pulls each morning's new entries from CISA's [KEV](/?q=KEV) catalog. Diff them against a software inventory. Small and boring, which is the point.",
+          "**A breach write-up.** Pick an incident with a public record, like Log4Shell (CVE-2021-44228) in December 2021. Write the timeline and the detection gaps as the analyst on shift.",
+          "**Hardening.** Take a default Windows VM, score it against the matching CIS Benchmark, and record what each change broke."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The detection is the one I'd do first. It touches logging, a SIEM query and tuning in one weekend. That's what a tier 1 analyst does on a Tuesday."
+      },
+      {
+        "type": "p",
+        "text": "I don't care which tools you use. Wazuh, Splunk, Elastic, a Microsoft Sentinel trial. If a target employer names one in its job posts, use that one and move on."
+      },
+      {
+        "type": "h2",
+        "text": "Start with where you are"
+      },
+      {
+        "type": "p",
+        "text": "My advice for breaking in hasn't changed in years."
+      },
+      {
+        "type": "p",
+        "text": "Start with where you are."
+      },
+      {
+        "type": "p",
+        "text": "60% of the time it works every time."
+      },
+      {
+        "type": "p",
+        "text": "The strongest portfolio piece is usually something you already did at your current job. Picture a help desk tech who wrote a PowerShell script to flag stale admin accounts in Active Directory. That beats most polished labs."
+      },
+      {
+        "type": "p",
+        "text": "Real users pushed back on it. Real constraints shaped it. Strip out the company details, get your manager's okay, and write it up with the same four questions."
+      },
+      {
+        "type": "p",
+        "text": "If you're on a help desk with a SOC interview the first week of January, don't start a new lab over the holidays. Write up the thing you already fixed and put that link at the top of your resume."
+      },
+      {
+        "type": "p",
+        "text": "The [careers guide](/careers/) maps which roles care about which skills, so you can match the write-up to the job you want."
+      },
+      {
+        "type": "h2",
+        "text": "The part I can't call yet"
+      },
+      {
+        "type": "p",
+        "text": "It's December 2026, and any chatbot will produce a clean README in ten seconds. I honestly don't know yet whether that kills the write-up as a hiring signal."
+      },
+      {
+        "type": "p",
+        "text": "My guess is it raises the bar on specifics."
+      },
+      {
+        "type": "p",
+        "text": "A model can describe a Sigma rule. It can't tell you your rule missed the test because you were collecting the wrong Sysmon event ID."
+      },
+      {
+        "type": "p",
+        "text": "So expect 2027 interviewers to ask you to walk them through the project live, screen shared. Be ready to."
+      },
+      {
+        "type": "p",
+        "text": "Build the lab."
+      },
+      {
+        "type": "p",
+        "text": "Then write about it like someone is going to read it, since the person deciding whether to call you is exactly who will. Browse the [tools](/tools/) for templates if you get stuck on structure."
+      }
+    ],
+    "related": [
+      {
+        "label": "Cybersecurity careers guide",
+        "href": "/careers/"
+      },
+      {
+        "label": "Security tools",
+        "href": "/tools/"
+      },
+      {
+        "label": "Runbook and tabletop generator",
+        "href": "/tools/runbook/"
+      },
+      {
+        "label": "CIS Controls",
+        "href": "/frameworks/cis/"
+      },
+      {
+        "label": "SOC in the glossary",
+        "href": "/?q=SOC"
+      }
+    ]
   }
 ]
