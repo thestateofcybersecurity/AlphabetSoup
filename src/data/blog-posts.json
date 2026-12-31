@@ -7852,5 +7852,190 @@
         "href": "/?q=CMMC"
       }
     ]
+  },
+  {
+    "slug": "portfolio-projects-that-land-jobs",
+    "title": "Cybersecurity Portfolio Projects That Actually Land Jobs",
+    "description": "A home lab alone won't get you hired. Four portfolio projects hiring managers can actually read, and why the write-up of what broke matters most.",
+    "category": "Career",
+    "author": "Parker Brissette",
+    "date": "2026-12-31",
+    "readingMinutes": 5,
+    "tags": [
+      "portfolio",
+      "careers",
+      "home-lab",
+      "detection-engineering",
+      "job-search"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "Everyone tells people breaking into security to build a home lab."
+      },
+      {
+        "type": "p",
+        "text": "That advice is half right. The half it skips is the half that gets you an interview."
+      },
+      {
+        "type": "p",
+        "text": "A lab is a thing you did. A portfolio is a thing a stranger can read in the ten minutes between their meetings."
+      },
+      {
+        "type": "p",
+        "text": "What I keep seeing is resumes with a line that says \"Home lab: Active Directory, Splunk, Kali\" and nothing behind it. No link. No write-up. Nothing a hiring manager can click."
+      },
+      {
+        "type": "p",
+        "text": "That line earns you nothing."
+      },
+      {
+        "type": "h2",
+        "text": "Where the lab crowd is right"
+      },
+      {
+        "type": "p",
+        "text": "You do need the reps. Standing up a domain controller and joining two workstations to it teaches you more about Kerberos than any slide deck will."
+      },
+      {
+        "type": "p",
+        "text": "It's also cheap at the end of 2026. Splunk Free indexes 500 MB a day, which is plenty for a few endpoints running Sysmon. Wazuh and Security Onion cost you nothing but the hardware."
+      },
+      {
+        "type": "p",
+        "text": "(The Windows Server 2022 evaluation runs 180 days. Finish the project before that clock does, because an expired eval starts shutting itself down every hour.)"
+      },
+      {
+        "type": "p",
+        "text": "So build it. Keep notes while you do, dated and ugly, in a markdown file. You'll want them for the next part."
+      },
+      {
+        "type": "h2",
+        "text": "A screenshot proves you can follow a video"
+      },
+      {
+        "type": "p",
+        "text": "This is my hill. **No write-up, no project.**"
+      },
+      {
+        "type": "p",
+        "text": "A dashboard screenshot tells me you finished a tutorial. Two pages on what broke tell me how you troubleshoot once the tutorial runs out."
+      },
+      {
+        "type": "p",
+        "text": "Mine would have four parts:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "What I set out to build, in one sentence.",
+          "The first thing that broke, with the actual error or log line pasted in.",
+          "How I found the cause, including the wrong guess I made first.",
+          "What I'd change on a rebuild."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The wrong guess is the part interviewers ask about. It's also the part almost every candidate deletes, because it feels like admitting a mistake on paper."
+      },
+      {
+        "type": "h2",
+        "text": "One detection, tested both ways"
+      },
+      {
+        "type": "p",
+        "text": "If you want [SOC](/?q=SOC) work, write a detection and prove it fires."
+      },
+      {
+        "type": "p",
+        "text": "Pick one MITRE ATT&CK technique. T1003.001, dumping credentials from LSASS memory, is a good first pick. Every [EDR](/?q=EDR) vendor cares about it, and Sysmon event ID 10 gives you the process access telemetry for free."
+      },
+      {
+        "type": "p",
+        "text": "Write the rule in Sigma so it isn't locked to one [SIEM](/?q=SIEM). Run the matching Atomic Red Team test against your lab and show the alert. Then run something legitimate that also touches LSASS, and show the false positive you had to tune out."
+      },
+      {
+        "type": "p",
+        "text": "Put the rule, the test command, and both alerts in one repo folder with a short README. Note which Sysmon config you ran, since the rule depends on it."
+      },
+      {
+        "type": "p",
+        "text": "That tuning step is the job. Anyone can paste a rule from GitHub."
+      },
+      {
+        "type": "h2",
+        "text": "Automate one boring check"
+      },
+      {
+        "type": "p",
+        "text": "Engineering roles want code that saves somebody an hour. It doesn't have to be clever."
+      },
+      {
+        "type": "p",
+        "text": "CISA has published the [KEV](/?q=KEV) catalog as a JSON feed since November 2021. A short Python script that pulls it, matches it against a software inventory CSV, and prints what's past due is a real tool. Add [EPSS](/?q=EPSS) scores from FIRST's API and you've built a patch queue."
+      },
+      {
+        "type": "p",
+        "text": "Put it on GitHub with a README that shows sample output, so nobody has to run it to see what it does."
+      },
+      {
+        "type": "p",
+        "text": "Better yet, automate something at the job you already have. I know more people who broke into security at their current company than by applying cold. A script your own IT team runs every week comes with a reference attached."
+      },
+      {
+        "type": "p",
+        "text": "GitHub, a personal blog, or a PDF linked from the resume? I genuinely don't care which one you pick. I care that the link opens on a phone."
+      },
+      {
+        "type": "h2",
+        "text": "Write one page on a real incident"
+      },
+      {
+        "type": "p",
+        "text": "[GRC](/?q=GRC) and leadership-track roles hire people who can write. Prove you're one of them."
+      },
+      {
+        "type": "p",
+        "text": "Take a public report and write one page on it. The Cyber Safety Review Board's April 2024 report on Storm-0558 works well. It pinned the breach on a cascade of security failures at Microsoft, with enough detail to map each failure to a control."
+      },
+      {
+        "type": "p",
+        "text": "Keep it to one page. Cutting it down is half the exercise."
+      },
+      {
+        "type": "p",
+        "text": "Map them to [NIST CSF 2.0](/frameworks/nist-csf/) or [CIS Controls v8](/frameworks/cis/), then say which fix you'd fund first and why. Picking one is the skill being tested."
+      },
+      {
+        "type": "p",
+        "text": "If you're on a help desk and applying to SOC roles in January, you won't get all four done. Do the detection. Finish the write-up by mid-January and put the link above your certifications."
+      },
+      {
+        "type": "p",
+        "text": "Here's what I don't know yet. Anyone can generate a clean one-page analysis now, so I'm not sure how much a written piece will count with interviewers in 2027. My guess is they'll ask you to defend it live, which is fine if you wrote it."
+      },
+      {
+        "type": "p",
+        "text": "The [career paths guide](/careers/) shows which of these projects fits which role, and the [2026 employer scorecard](/tools/) shows what hiring managers keep asking for. Build the lab. Then write down what broke."
+      }
+    ],
+    "related": [
+      {
+        "label": "Cybersecurity career paths",
+        "href": "/careers/"
+      },
+      {
+        "label": "The 2026 Security Leadership Scorecard",
+        "href": "/tools/"
+      },
+      {
+        "label": "Team skills matrix",
+        "href": "/tools/skills-matrix/"
+      },
+      {
+        "label": "SOC in the glossary",
+        "href": "/?q=SOC"
+      }
+    ]
   }
 ]
